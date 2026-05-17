@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ecosistem Ungheni - Investigație Transversală | Stepan Iulian</title>
+    <style>
+        :root {
+            --bg-dark: #05070a;
+            --card-bg: #0b0f19;
+            --text-light: #f1f5f9;
+            --text-muted: #64748b;
+            --neon-green: #10b981;
+            --neon-blue: #0ea5e9;
+            --neon-red: #ef4444;
+            --neon-amber: #f59e0b;
+            --border-glow: #1e293b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        header {
+            padding: 24px 16px 16px 16px;
+            border-bottom: 1px solid var(--border-glow);
+            background: var(--bg-dark);
+        }
+
+        .inst-title {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.75rem;
+            color: var(--neon-green);
+            letter-spacing: 1px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+        }
+
+        .meta-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .author-badge {
+            margin: 16px 16px 0 16px;
+            background: rgba(16, 185, 129, 0.03);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .author-badge span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .author-badge strong {
+            color: #4ade80;
+            font-size: 0.9rem;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .main-container {
+            padding: 16px 16px 40px 16px;
+        }
+
+        /* CARDUL CENTRAL */
+        .dashboard-grid {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        /* HEADER STATUS */
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+        }
+
+        .sys-code-clean {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 0.5px;
+        }
+
+        .live-pastille {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.65rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.85); opacity: 0.4; }
+            50% { transform: scale(1.25); opacity: 1; }
+            100% { transform: scale(0.85); opacity: 0.4; }
+        }
+
+        h2.module-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0 0 16px 0;
+            line-height: 1.4;
+            color: #ffffff;
+        }
+
+        /* BANNER */
+        .card-topic-banner {
+            width: 100%;
+            height: 130px;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid var(--border-glow);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            box-sizing: border-box;
+        }
+
+        /* CASETA CU INDICATORI */
+        .tech-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.15);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid var(--neon-green);
+            font-size: 0.8rem;
+        }
+
+        .tech-specs div {
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            padding-bottom: 4px;
+        }
+        
+        .tech-specs div:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .tech-specs div span {
+            color: var(--text-muted);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.65rem;
+            display: block;
+        }
+
+        .tech-specs div b {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        /* CONTAINER DIAGRAMĂ INTERACTIVĂ */
+        .svg-chart-container {
+            width: 100%;
+            background: #060911;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 1px solid var(--border-glow);
+            position: relative;
+            box-sizing: border-box;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .svg-chart-container:hover {
+            background: #090e1a;
+            border-color: rgba(14, 165, 233, 0.3);
+        }
+
+        /* Indicator vizual discret pentru zoom pe grafic */
+        .svg-chart-container::after {
+            content: "⤢ Click pentru zoom";
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+
+        .svg-chart-container:hover::after {
+            opacity: 1;
+            color: var(--neon-blue);
+        }
+
+        .img-caption {
+            width: 100%;
+            background: rgba(4, 6, 10, 0.9);
+            padding: 8px 12px;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            border-top: 1px solid var(--border-glow);
+            line-height: 1.3;
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+
+        .analysis-text {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            text-align: justify;
+            line-height: 1.6;
+        }
+
+        .analysis-text ul {
+            margin: 12px 0 0 0;
+            padding-left: 20px;
+            color: #94a3b8;
+        }
+
+        .analysis-text li {
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .analysis-text li strong {
+            color: var(--text-light);
+        }
+
+        /* DIAGNOSTIC PANEL */
+        .bio-diagnostic-panel {
+            margin-top: 24px;
+            background: #04070d;
+            border: 1px solid var(--border-glow);
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 0.8rem;
+            box-sizing: border-box;
+        }
+
+        .bio-diagnostic-title {
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--text-muted);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .bio-formula-clean-container {
+            margin: 8px 0 16px 0;
+            padding-left: 10px;
+        }
+
+        .bio-formula-clean-container span {
+            color: var(--text-muted);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.65rem;
+            display: block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .bio-formula-render {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .bio-interpretation {
+            color: #94a3b8;
+            line-height: 1.5;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 12px;
+        }
+
+        .bio-interpretation strong {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            display: block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* GALERIE FOTO DETALII */
+        .clean-footer-gallery {
+            margin-top: 24px;
+            border-top: 1px solid var(--border-glow);
+            padding-top: 20px;
+        }
+
+        .clean-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .clean-gallery-item {
+            width: 100%;
+            height: 110px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border-glow);
+            background: #000;
+            cursor: pointer;
+        }
+
+        .clean-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0.8;
+            transition: all 0.2s ease;
+        }
+
+        .clean-gallery-item img:hover {
+            opacity: 1;
+            transform: scale(1.03);
+        }
+
+        /* PREMIUM LIGHTBOX (BORDURĂ FINĂ ȘI SPRE MINIMALIST) */
+        .eco-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(3, 5, 8, 0.82);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+
+        .eco-lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* CONTAINERUL INTERN ACCOMODEAZĂ ȘI ELEMENTE IMAGINE ȘI ELEMENTE SVG */
+        .eco-lightbox-wrapper {
+            max-width: 95%;
+            max-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .eco-lightbox.active .eco-lightbox-wrapper {
+            transform: scale(1);
+        }
+
+        /* BORDURĂ SUBTILĂ, NON-SESIZABILĂ ȘI RAFINATĂ */
+        .eco-lightbox-content {
+            width: 100%;
+            height: auto;
+            max-height: 85vh;
+            border-radius: 8px;
+            background: #060a12;
+            border: 1px solid rgba(255, 255, 255, 0.08); /* Foarte fin, deloc strident */
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
+            object-fit: contain;
+            display: none;
+        }
+
+        /* DESIGN SPECIFIC PENTRU DIAGRAMA MĂRITĂ DIN MODAL */
+        .eco-lightbox-svg-target {
+            width: 100vw;
+            max-width: 550px;
+            height: auto;
+            background: #060911;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.95);
+            display: none;
+            box-sizing: border-box;
+        }
+
+        .eco-lightbox-svg-target svg {
+            width: 100%;
+            height: auto;
+        }
+
+        /* NAVIGARE */
+        .navigation-space {
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+            gap: 12px;
+        }
+
+        .nav-button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: #141b2d;
+            color: #cbd5e1;
+            border: 1px solid var(--border-glow);
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: background 0.2s ease;
+            display: block;
+        }
+
+        .nav-button:active {
+            background: #1e293b;
+        }
+
+        .nav-button.next {
+            background: var(--neon-green);
+            color: #05070a;
+            border: none;
+        }
+
+        .nav-button.next:active {
+            background: #059669;
+        }
+
+        footer {
+            background-color: #030407;
+            border-top: 1px solid var(--border-glow);
+            padding: 24px 16px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .footer-brand {
+            color: var(--text-light);
+            font-weight: bold;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="inst-title">Liceul Teoretic „Mihai Eminescu”</div>
+        <h1>DOSAR DE MONITORIZARE: BIOTOP UNGHENI</h1>
+        <div class="meta-sub">Analiza Homeostaziei Ecosistemelor Fluviale și Urbane</div>
+    </header>
+
+    <div class="author-badge">
+        <span>Cercetător / Elaborat de:</span>
+        <strong>Stepan Iulian • Clasa 12-A, Sesiunea 2026</strong>
+    </div>
+
+    <div class="main-container">
+        <div class="dashboard-grid">
+            <div class="card-content">
+                <div class="panel-header">
+                    <span class="sys-code-clean" id="sys-module">SYS.00 // LOADING</span>
+                    <div class="live-pastille" id="live-pastille-container">
+                        <div class="pulse-dot" id="sys-dot"></div>
+                        <span id="sys-validation">CONNECTING</span>
+                    </div>
+                </div>
+
+                <h2 class="module-title" id="module-title">Se încarcă modulul...</h2>
+
+                <div class="card-topic-banner" id="card-topic-banner"></div>
+
+                <div class="tech-specs" id="specs-panel">
+                    <div>
+                        <span>INDICATOR SISTEMIC:</span>
+                        <b id="spec-indicator">--</b>
+                    </div>
+                    <div>
+                        <span>ZONA GEOGRAFICĂ:</span>
+                        <b id="spec-zone">Ungheni, RM</b>
+                    </div>
+                    <div>
+                        <span>PARAMETRU BIOCENOZĂ:</span>
+                        <b id="spec-param">--</b>
+                    </div>
+                    <div>
+                        <span>NIVEL DE REZILIENȚĂ:</span>
+                        <b id="spec-resilience">--</b>
+                    </div>
+                </div>
+
+                <div class="svg-chart-container" onclick="openDiagramLightbox()">
+                    <div id="svg-render-area" style="width:100%; display:flex; justify-content:center;"></div>
+                    <div class="img-caption" id="image-caption">Fig. Grafic analitic generator.</div>
+                </div>
+
+                <div class="analysis-text" id="module-text">
+                    Se procesează indexul ecologic solicitat...
+                </div>
+
+                <div class="bio-diagnostic-panel" id="bio-diagnostic-panel">
+                    <div class="bio-diagnostic-title" id="diagnostic-header">CORELAȚIE MATEMATICO-BIOLOGICĂ</div>
+                    <div class="bio-formula-clean-container">
+                        <span>Model Matematic Exprimat</span>
+                        <div class="bio-formula-render" id="bio-formula-content">Se încarcă formula...</div>
+                    </div>
+                    <div class="bio-interpretation">
+                        <strong>Evaluare Ecofiziologică & Concluzii:</strong>
+                        <div id="bio-interpretation-content">Se calculează indicii de sustenabilitate...</div>
+                    </div>
+                </div>
+
+                <div class="clean-footer-gallery">
+                    <div class="clean-gallery-grid" id="clean-gallery-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation-space" id="nav-container"></div>
+    </div>
+
+    <div class="eco-lightbox" id="ecoLightbox">
+        <div class="eco-lightbox-wrapper">
+            <img class="eco-lightbox-content" id="lightboxImage" src="" alt="Sursă mărită">
+            <div class="eco-lightbox-svg-target" id="lightboxSvgContainer"></div>
+        </div>
+    </div>
+
+    <footer>
+        <span class="footer-brand">Stepan Iulian, Clasa 12-A</span>
+        <span>L.T. „Mihai Eminescu”, Ungheni • Sesiunea 2026</span>
+    </footer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const page = parseInt(urlParams.get('page')) || 1;
+
+        const pagesData = {
+            1: {
+                sys: "SYS.01 // ECOTON_INTRO", dotColor: "#10b981", bgPastille: "rgba(16, 185, 129, 0.06)", textColor: "#10b981", validation: "VALID",
+                title: "Modulul 1: Introducere în Ecosistemul Ungheni (Matricea Urbană vs. Lunca Prutului)",
+                indicator: "Ecoton Fluvial-Antropizat", zone: "Municipiul Ungheni (Extensiune Prut)",
+                param: "Indicele de Similitudine biocenotică", resilience: "78% [Stabil]",
+                caption: "Fig. 1.1: Diagramă Venn structurală evidențiind intersecția biocenotică și schimbul de flux energetic între subsistemul urban și cel natural lotic.",
+                text: "Municipiul Ungheni reprezintă un ansamblu structural complex în care tehnosistemul urban interacționează direct cu ecotonul fluvial al râului Prut. Această zonă de contact ecologic generează un efect de margine pronunțat, unde biocenoza urbană fragmentată (parcuri, aliniamente stradale) se împletește cu ecosistemul natural primar (zăvoaie, zone limicole). Homeostazia generală a arealului este dictată de capacitatea de tamponare a luncii inundabile în fața presiunii antropice directe, menținând circuitele biogeochimice active.",
+                chartType: "venn",
+                formula: "QS = 2c / (a + b) = 0.64",
+                interpretation: "Indicele Sørensen (0.64) demonstrează o suprapunere ecologică strânsă la nivel de ecoton. Intersecția biocenotică favorizează specii cu valențe ecologice largi (euribionte). Valoarea indică o dinamică ridicată a transferului de biomasă între biotopul acvatic și cel terestru urbanizat.",
+                hero: "https://www.turism.ungheni.md/wp-content/uploads/2023/09/Riul-prut-1024x576.jpg",
+                gallery: [
+                    "https://www.turism.ungheni.md/wp-content/uploads/2023/09/Riul-Prut6-1024x576.jpg",
+                    "https://www.turism.ungheni.md/wp-content/uploads/2023/09/Riul-Prut7-1024x576.jpg"
+                ]
+            },
+            2: {
+                sys: "SYS.02 // TROPHIC_ARCH", dotColor: "#10b981", bgPastille: "rgba(16, 185, 129, 0.06)", textColor: "#10b981", validation: "STABLE",
+                title: "Modulul 2: Structura Trofică a Râului Prut",
+                indicator: "Eficiență Energetic-Trofică (Lindeman)", zone: "Ecosistemul Lotic Prut",
+                param: "Niveluri de Productivitate Secundară", resilience: "72% [Moderat]",
+                caption: "Fig. 2.1: Piramidă trofică cuantificată biologic, reflectând transferul de biomasă și energie de la fitoplancton/macrofite până la prădătorii de vârf.",
+                text: "Structura funcțională a ecosistemului acvatic al râului Prut urmează legile termodinamicii reflectate în piramida trofică. Producătorii primari (fitoplanctonul autotrof, macrofitele palustre Phragmites australis) captează energia radiantă. Consumatorii primari ierbivori, reprezentați excelent în ecosistem de tolstolob (Hypophthalmichthys molitrix), convertesc biomasa vegetală. Energia transferată superior susține consumatorii secundari și terțiari, culminând cu somnul (Silurus glanis), a cărui nișă ecologică stabilizează ihtiofauna.",
+                chartType: "pyramid",
+                formula: "Λ = En / En-1 ≈ 10% [Legea Eficienței Ecologice]",
+                interpretation: "Randamentul transferului energetic limitează strict numărul nivelurilor trofice. Degradarea bazei de producători (fitoplancton) din cauza factorilor abiotici destabilizează direct populația de prădători de vârf (Silurus glanis), conform ecuației degradării entropice.",
+                hero: "https://www.turism.ungheni.md/wp-content/uploads/2023/09/Riul-Prut1-1024x576.jpg",
+                gallery: [
+                    "https://www.turism.ungheni.md/wp-content/uploads/2023/09/Riul-Prut5-1024x576.jpg",
+                    "https://www.turism.ungheni.md/wp-content/uploads/2023/09/Riul-Prut11-1024x576.jpg"
+                ]
+            },
+            3: {
+                sys: "SYS.03 // PHYTO_STRESS", dotColor: "#f59e0b", bgPastille: "rgba(245, 158, 11, 0.06)", textColor: "#f59e0b", validation: "WARN_STRESS",
+                title: "Modulul 3: [PROBLEMĂ] Degradarea Fitocenozelor Urbane și Stresul Fiziologic al Arborilor",
+                indicator: "Indice de Defoliere Generală", zone: "Zone Verzi și Scuaruri Urbane",
+                param: "Stabilitate Structurală Phyto-Urbană", resilience: "68% [Vulnerabil]",
+                caption: "Fig. 3.1: Bar-chart comparativ privind gradul mediu de stres fiziologic și defoliere prematură identificate în ecosistemele verzi antropizate.",
+                text: "Sistemele forestiere urbane funcționează ca nuclee biomorfice vitale, însă analiza calitativă dezvăluie vulnerabilități fitopatologice cauzate de microclimatul artificial și poluare. Speciile de foioase introduse în aliniamentele stradale și scuaruri manifestă rate mari de stres hidric din cauza impermeabilizării solului. Slăbirea fiziologică secundară le expune la atacuri agresive ale paraziților foliari și insectelor miniere, reducând capacitatea de fotosinteză și provocând defolieri premature.",
+                chartType: "bar",
+                formula: "Ψsol < Ψrădăcină => ΔΨ (Deficit de turgor celular)",
+                interpretation: "Impermeabilizarea solului scade potențialul hidric al substratului sub pragul biologic de absorbție radiculară. Celulele vegetale suferă plasmoliză, determinând închiderea stomatelor, stoparea parțială a ciclului Calvin (fotosinteză) și inducerea defolierii fiziologice.",
+                hero: "https://ru.diez.md/wp-content/uploads/2025/03/plaiul_fagului.jpg",
+                gallery: [
+                    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Plaiul_Fagului%2C_o_vedere_de_pe_traseul_Chisinau-Ungheni.jpg/960px-Plaiul_Fagului%2C_o_vedere_de_pe_traseul_Chisinau-Ungheni.jpg",
+                    "https://t4.ftcdn.net/jpg/03/66/27/31/360_F_366273176_5gkZWfmhRGmRtBmHLeYoXVUw1gkTNZKI.jpg"
+                ]
+            },
+            4: {
+                sys: "SYS.04 // PLASTIC_CRISIS", dotColor: "#ef4444", bgPastille: "rgba(239, 68, 68, 0.06)", textColor: "#ef4444", validation: "CRITICAL",
+                title: "Modulul 4: [PROBLEMĂ] Fragmentarea Habitatelor prin Poluare Macroscopică cu Plastic",
+                indicator: "Rata de Acumulare Polimeri (g/m²)", zone: "Malurile Ecotonale ale Prutului",
+                param: "Ruptura Continuității Biotopului", resilience: "48% [Critic]",
+                caption: "Fig. 4.1: Progresia liniară a densității deșeurilor plastice nebiodegradabile detectate în zonele limicole de mal.",
+                text: "Poluarea fizică cu polimeri sintetici (PET, polietilenă) pe malurile râului Prut constituie un factor destabilizator major. Acumularea deșeurilor macroscopice determină fragmentarea severă a habitatelor limicole, distrugând direct zonele de cuibărire ale avifaunei și inhibând germinația florei spontane ripariene. Sub acțiunea factorilor abiotici (radiații UV, abraziune), macroplasticul se degradează fizic în microplastic, penetrând substratul aluvionar.",
+                chartType: "line_plastic",
+                formula: "H = - Σ (pi * ln pi) [Scăderea diversității Shannon]",
+                interpretation: "Acumularea de deșeuri macroscopice reduce numărul de nișe ecologice disponibile. Fragmentarea fizică a malului distruge microhabitatele bentonice și limicole, forțând scăderea indicelui de biodiversitate Shannon și simplificarea bio-structurii ripariene.",
+                hero: "https://ecopresa.md/wp-content/uploads/2021/10/plastic-pollution-beach-850x560.jpg",
+                gallery: [
+                    "https://scontent.fkiv9-1.fna.fbcdn.net/v/t1.6435-9/70968965_3177571955592892_1516892400662872064_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=BTQAOqlFfW8Q7kNvwFieFpI&_nc_oc=AdpLx_LwTvi41R9lf5gEy53i7iCuoqRV_fR6ZsuDdramdBQEDC2kXPHa_7zjZeYPetc&_nc_zt=23&_nc_ht=scontent.fkiv9-1.fna&_nc_gid=3AThRJ12Vylzd77xa_1MMQ&_nc_ss=7b2a8&oh=00_Af7ocoOAJrc8Hd092MoZMt7UwaLhHTPSOfZJMl_P1uJSvw&oe=6A30E7E6",
+                    "https://www.ziarpiatraneamt.ro/wp-content/uploads/2017/03/deseuri-1.jpg"
+                ]
+            },
+            5: {
+                sys: "SYS.05 // CHEM_EUTROPH", dotColor: "#ef4444", bgPastille: "rgba(239, 68, 68, 0.06)", textColor: "#ef4444", validation: "ALERT",
+                title: "Modulul 5: [PROBLEMĂ] Impermeabilizarea Solului și Eutrofizarea Chimică de-a lungul Arterelor Principale",
+                indicator: "Concentrația de Nitrați (NO₃⁻ mg/L)", zone: "Zonarea Centrală vs. Albie Fluvială",
+                param: "Saturație Anorganică / Impermeabilizare", resilience: "42% [Critic]",
+                caption: "Fig. 5.1: Evoluția concentrațiilor de compuși azotați în apă, corelată cu indicii de impermeabilizare a solului urban prin asfaltare.",
+                text: "Eutrofizarea chimică a bazinului lotic adiacent municipiului provine din infiltrațiile de nitrați (NO₃⁻) și fosfați, spălați de pe terenurile antropizate. Concomitent, de-a lungul arterelor principale, solul urban este supus unei compactări și impermeabilizări radicale prin asfaltare. Fenomenul anulează respirația solului și elimină fauna edafică, forțând scurgerea toxică direct în rețeaua hidrografică a Prutului, accelerând înflorirea algală.",
+                chartType: "line_nitrates",
+                formula: "NO₃⁻ > 50 mg/L => Max_Biomass_Algae [Proces de Eutrofizare]",
+                interpretation: "Deversarea directă a compușilor cu azot (fără filtrarea biologică a solului impermeabilizat) depășește constant capacitatea de autoepurare a apei. Excesul de nutrienți induce o multiplicare exponențială a fitoplanctonului oportunist, inițiiniand faza critică de înflorire algală.",
+                hero: "https://hartareciclarii.ro/wp-content/uploads/2021/02/dylan-de-jonge-9SjCXUq_qSE-unsplash.jpg",
+                gallery: [
+                    "https://www.ialovenionline.md/wp-content/uploads/2025/07/159839512_4010341239054688_7163687772478441091_n.jpg",
+                    "https://stratos.ro/wp-content/uploads/2021/10/Poluarea-solului-cover.jpeg"
+                ]
+            },
+            6: {
+                sys: "SYS.06 // HYPOXIC_EVENT", dotColor: "#ef4444", bgPastille: "rgba(239, 68, 68, 0.06)", textColor: "#ef4444", validation: "HYPOXIA",
+                title: "Modulul 6: [CONSECINȚĂ] Hipoxia Acvatică și Colapsul Ihtiocenozei",
+                indicator: "Oxigen Dizolvat (DO mg/L)", zone: "Bazinul Lotic Prut - Ungheni",
+                param: "Prăbușirea Homeostaziei Respiratorii", resilience: "35% [Pericol]",
+                caption: "Fig. 6.1: Curba critică de prăbușire a oxigenului dizolvat (DO) raportată la creșterea cererii biochimice de oxigen (BOD).",
+                text: "Colapsul oxigenului dizolvat (sub valoarea prag de 4 mg/L) reprezintă efectul biologic direct al eutrofizării. Descompunerea aerobă masivă a biomasei algale moarte de către bacterii epuizează oxigenul din stratul acvatic. Acest fenomen de hipoxie acută provoacă asfixierea și mortalitatea în masă a ihtiocenozei. Dispariția acestor verigi trofice blochează transferul energetic către avifauna ihtiofagă, declanșând rupturi în lanț.",
+                textExtra: "<ul><li><strong>Epuizarea oxigenului dizolvat:</strong> Prăbușirea oxigenului sub 4 mg/L din cauza descompunerii bacteriene.</li><li><strong>Mortalitate ihtiocenotică:</strong> Asfixierea speciilor de pești sensibili la asfixie (ex: clean, avat).</li><li><strong>Sufocarea bentosului:</strong> Degradarea organismelor fixate pe substrat care stabilizează sedimentele.</li></ul>",
+                chartType: "line_hypoxia",
+                formula: "DO < 4.0 mg/L => Stop fosforilare oxidativă (Anoxie)",
+                interpretation: "Când nivelul oxigenului dizolvat scade sub bariera ecofiziologică de 4.0 mg/L, respirația celulară aerobă a ihtiofaunei este sistată. Speciile stenobionte (sensibile) cedează primele prin asfixiere mecanică branhială, prăbușind structura ihtiocenozei locale.",
+                hero: "https://doc.ro/uploads/photos/uploads/2020/OCTOMBRIE/hipoxia-COVID-19.jpg",
+                gallery: [
+                    "https://www.sanador.ro/download/editorial/Hi/po/14589/Hipoxia-SANADOR.jpg",
+                    "https://www.medlife.ro/sites/default/files/2024-09/terapia-cu-hipoxiehiperoxie-intermitenta-ihht_1.jpg"
+                ]
+            },
+            7: {
+                sys: "SYS.07 // TOXIC_MATRIX", dotColor: "#ef4444", bgPastille: "rgba(239, 68, 68, 0.06)", textColor: "#ef4444", validation: "BIOMAGNIFY",
+                title: "Modulul 7: [CONSECINȚĂ] Biomagnificarea Toxinelor și Ruderalizarea Vegetală",
+                indicator: "Gabarit Xenobiotic / Grad de Invazie %", zone: "Arealul Urban și Terenuri Rudurale",
+                param: "Expansiunea Speciei Ambrosia artemisiifolia", resilience: "39% [Sever]",
+                caption: "Fig. 7.1: Progresia ratei de acoperire a solului degradat de către specia invazivă Ambrosia artemisiifolia în detrimentul florei autohtone.",
+                text: "Xenobioticele și microplasticele ingerate suferă un process de biomagnificare, concentrația lor crescând exponențial spre vârful piramidei trofice (la Silurus glanis). Pe uscat, nișele ecologice eliberate prin degradarea solului sunt ocupate agresiv prin procesul de ruderalizare. Specia invazivă Ambrozia (Ambrosia artemisiifolia) colonizează rapid aceste terenuri, eliminând flora nativă și provocând un impact sever asupra sănătății publice.",
+                chartType: "line_ambrosia",
+                formula: "Cn = C0 * (f)^n [Ecuația de Amplificare Trofică]",
+                interpretation: "Xenobioticele persistente nu pot fi metabolizate și se concentrează exponențial pe măsură ce urcăm pe treptele trofice (f reprezintă factorul de retenție). Pe plan terestru, degradarea solului creează un vacuum ecologic pe care specia invazivă Ambrosia îl ocupă datorită ratei masive de reproducere.",
+                hero: "https://agroexpert.md/pic/news/gallery/24922/Atentionare.jpeg",
+                gallery: [
+                    "https://ungheni.md/wp-content/uploads/2021/05/incendii-vegetatie.jpg",
+                    "https://omniapres.md/wp-content/uploads/2025/02/deseuri_gunoi-850x560-1-696x459.jpg"
+                ]
+            },
+            8: {
+                sys: "SYS.08 // ECO_REMEDY", dotColor: "#0ea5e9", bgPastille: "rgba(14, 165, 233, 0.06)", textColor: "#0ea5e9", validation: "REMEDY_ACTIVE",
+                title: "Modulul 8: [MĂSURĂ] Coridoare Verzi-Albastre și Tehnici de Fitoremediere",
+                indicator: "Indice de Conectivitate Peisagistică", zone: "Interfața Urbană - Valea Prutului",
+                param: "Fitoremediere cu Perdele de Salix alba", resilience: "62% [În Regenerare]",
+                caption: "Fig. 8.1: Curba teoretică de recuperare ecologică a biomasei și stabilității biotopului în urma inserției perdelelor de fitoremediere.",
+                text: "Pentru contracararea degradării, proiectul propune implementarea coridoarelor ecologice verzi-albastre care să interconecteze Parcul central cu zăvoaiele Prutului. Elementul cheie constă în fitoremedierea cu perdele forestiere de salcie albă (Salix alba), specii higrofile capabile să absoarbă și să fixeze în țesuturi excesul de azotați și metale grele din sol, blocând deversările toxice în apă și restabilind homeostazia.",
+                chartType: "line_recovery",
+                formula: "R = 1 - e^(-kt) [Rata de Bio-Extracție R]",
+                interpretation: "Salix alba folosește mecanismul de fito-stabilizare și fito-degradare. Rădăcinile extrag activ ionii anorganici în exces din sol, transformând poluanții chimici periculoși în biomasă lemnoasă inertă, reducând cu până la 40% inputul toxic extern în râul Prut.",
+                hero: "https://wwf.ro/wp-content/uploads/2020/05/copil-imbratisand-un-copac-dan-dinu-1920x1080-1-1024x576.jpg",
+                gallery: [
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_Oy8_koxds9yzoXBofIf_3iSI_W7opsf-9A&s",
+                    "https://news.ungheni.org/wp-content/uploads/2024/08/Delia.jpg"
+                ]
+            },
+            9: {
+                sys: "SYS.09 // DIGITAL_MGMT", dotColor: "#10b981", bgPastille: "rgba(16, 185, 129, 0.06)", textColor: "#10b981", validation: "VERIFIED",
+                title: "Modulul 9: [MĂSURĂ] Biomonitorizarea Calității Aerului și Digitalizarea Ecologică",
+                indicator: "Eficiența Conservării Integrate", zone: "Matricea Generală Ungheni",
+                param: "Bioindicație Toxi-Aerobică (Xanthoria parietina)", resilience: "85% [Optimizat]",
+                caption: "Fig. 9.1: Proporția indicatorilor de eficiência ecologică atinși prin implementarea biomonitorizării lichenice și digitalizării.",
+                text: "Evaluarea calității aerului se realiză prin bioindicație calitativă, cartografiind prezența lichenului galben (Xanthoria parietina) pe scoarța arborilor, specie indicator fidelă pentru concentrațiile de SO₂. Rezoluția aceasta de investigație transversală demonstrează că utilizarea hibridă a codurilor QR interconectate cu aplicații mobile-first oferă un suport real de monitorizare și implicare comunitară.",
+                chartType: "pie_efficiency",
+                formula: "IAP = Σ (Q * f) / 10 [Indicele de Puritate Atmosferică]",
+                interpretation: "Xanthoria parietina este o specie nitrofilă extrem de tolerantă la compuși cu azot, însă prezintă o sensibilitate majoră la dioxidul de sulf (SO₂). Degradarea morfologică sau absența talului său pe scoarța arborilor de Tilia cordata validează matematic zonele urbane cu poluare atmospherică maximă.",
+                hero: "https://ecopresa.md/wp-content/uploads/2021/06/YWUyYTRlMDU3YWY4NTBkNDYzYjRhYmQyOQ.thumb_.jpg",
+                gallery: [
+                    "https://newsmaker.md/wp-content/uploads/2022/10/photo_2022-10-09-08.58.46.jpeg",
+                    "https://ecopresa.md/wp-content/uploads/2020/04/e520b1be0ec8614cdfa10804d960a3d0.jpg"
+                ]
+            },
+            10: {
+                sys: "SYS.10 // SYSTEM_END", dotColor: "#10b981", bgPastille: "rgba(16, 185, 129, 0.06)", textColor: "#10b981", validation: "SUCCESS",
+                title: "Modulul 10: Concluzii Finale și Verdictul de Încheiere",
+                indicator: "Homeostazie Globală Areal", zone: "Sinteză Proiect Ungheni 2026",
+                param: "Integritate Ecosistemică Transversală", resilience: "100% [Finalizat]",
+                caption: "Fig. 10.1: Matrice conceptuală de încheiere indicând convergența totală a factorilor monitorizați spre un echilibru sustenabil.",
+                text: "În concluzie, ecosistemul municipiului Ungheni se află într-un echilibru dinamic fragil. Degradarea fitocenozei urbane și presiunea ecologică asupra râului Prut nu sunt probleme izolate, ci fenomene interconectate strâns prin lanțuri trofice și fluxuri energetice. Homeostazia ecologică a viitorului nu mai poate fi menținută eficient doar prin metode clasice, ci prin fuziunea dintre știința biologică pură și instrumentele digitale de conștientizare publică.",
+                chartType: "conclusion",
+                formula: "Homeostazie globală = Δ Stabilitate / Δ Stres",
+                interpretation: "Analiza transversală denotă că restabilirea echilibrului ecologic în biosfera antropizată depinde direct de aplicarea corectă a măsurilor de bio-management. Corelarea datelor digitale cu legitățile ecologice fundamentale asigură sustenabilitatea pe termen lung a biotopului studiat.",
+                hero: "https://www.turism.ungheni.md/wp-content/uploads/2023/09/3M0A7467-1024x683.jpg",
+                gallery: [
+                    "https://d37rmf1ynyg9aw.cloudfront.net/fit-in/1280x1280/data/v4/resources/images/40206980-c0e6-4242-8c79-9493bafee31a.jpg",
+                    "https://lh3.googleusercontent.com/proxy/RagjOPc1QdDEizlss-eT0gIf5PdvFr2jHNeJVlQdZ02Rsy6EpQ-NKnxPXrq6C4cb5fKL56_FOpVPxSlKy3nj2kesjetiZOxrBn5Ogf5ZN6f3zi4kHiJerDQ61muTLYd240xAiP93YXdX0VynHiAot_qYGORR-o4"
+                ]
+            }
+        };
+
+        if (pagesData[page]) {
+            const data = pagesData[page];
+            
+            setTimeout(() => {
+                document.getElementById('card-topic-banner').style.backgroundImage = `url('${data.hero}')`;
+
+                document.getElementById('sys-module').innerText = data.sys;
+                document.getElementById('sys-validation').innerText = data.validation;
+                document.getElementById('sys-dot').style.backgroundColor = data.dotColor;
+                
+                const pastille = document.getElementById('live-pastille-container');
+                pastille.style.background = data.bgPastille;
+                pastille.style.color = data.textColor;
+                pastille.style.border = `1px solid rgba(${parseInt(data.dotColor.slice(1,3),16) || 16}, ${parseInt(data.dotColor.slice(3,5),16) || 185}, ${parseInt(data.dotColor.slice(5,7),16) || 129}, 0.15)`;
+
+                document.getElementById('module-title').innerText = data.title;
+                document.getElementById('spec-indicator').innerText = data.indicator;
+                document.getElementById('spec-zone').innerText = data.zone;
+                document.getElementById('spec-param').innerText = data.param;
+                document.getElementById('spec-resilience').innerText = data.resilience;
+                document.getElementById('specs-panel').style.borderLeftColor = data.dotColor;
+                
+                document.getElementById('image-caption').innerText = data.caption;
+                
+                let fullText = data.text;
+                if (data.textExtra) {
+                    fullText += data.textExtra;
+                }
+                document.getElementById('module-text').innerHTML = fullText;
+
+                document.getElementById('diagnostic-header').innerText = `DIAGNOZĂ ECO-METRICĂ // ${data.indicator.toUpperCase()}`;
+                
+                const formulaBox = document.getElementById('bio-formula-content');
+                formulaBox.innerText = data.formula;
+                formulaBox.style.color = data.dotColor;
+                formulaBox.style.textShadow = `0 0 8px rgba(${parseInt(data.dotColor.slice(1,3),16) || 16}, ${parseInt(data.dotColor.slice(3,5),16) || 185}, ${parseInt(data.dotColor.slice(5,7),16) || 129}, 0.3)`;
+
+                document.getElementById('bio-interpretation-content').innerText = data.interpretation;
+                document.getElementById('bio-diagnostic-panel').style.borderLeft = `3px solid ${data.dotColor}`;
+
+                // RENDER GALERIE
+                const galleryGrid = document.getElementById('clean-gallery-grid');
+                let galleryHTML = '';
+                if (data.gallery && data.gallery.length > 0) {
+                    data.gallery.forEach(url => {
+                        galleryHTML += `
+                        <div class="clean-gallery-item" onclick="openImageLightbox('${url}')">
+                            <img src="${url}" alt="Data bio-field sample">
+                        </div>`;
+                    });
+                }
+                galleryGrid.innerHTML = galleryHTML;
+
+                const renderArea = document.getElementById('svg-render-area');
+                let svgContent = '';
+
+                if (data.chartType === "venn") {
+                    svgContent = `
+                    <svg viewBox="0 0 300 180" width="100%" height="180">
+                        <circle cx="110" cy="90" r="65" fill="rgba(14, 165, 233, 0.15)" style="stroke: var(--neon-blue);" stroke-width="2"/>
+                        <circle cx="190" cy="90" r="65" fill="rgba(16, 185, 129, 0.15)" style="stroke: var(--neon-green);" stroke-width="2"/>
+                        <text x="70" y="94" fill="#fff" font-size="9" font-weight="bold">URBAN</text>
+                        <text x="180" y="94" fill="#fff" font-size="9" font-weight="bold">LUNCĂ PRUT</text>
+                        <text x="131" y="94" style="fill: var(--neon-amber);" font-size="8.5" font-weight="bold">ECOTON</text>
+                    </svg>`;
+                } else if (data.chartType === "pyramid") {
+                    svgContent = `
+                    <svg viewBox="0 0 300 180" width="100%" height="180">
+                        <polygon points="150,20 230,80 70,80" fill="rgba(239, 68, 68, 0.15)" style="stroke: var(--neon-red);" stroke-width="2"/>
+                        <polygon points="70,80 230,80 260,130 40,130" fill="rgba(245, 158, 11, 0.15)" style="stroke: var(--neon-amber);" stroke-width="2"/>
+                        <polygon points="40,130 260,130 290,170 10,170" fill="rgba(16, 185, 129, 0.15)" style="stroke: var(--neon-green);" stroke-width="2"/>
+                        <text x="150" y="62" fill="#fff" font-size="8" text-anchor="middle" font-weight="bold">C3: Somn (Silurus glanis)</text>
+                        <text x="150" y="110" fill="#fff" font-size="8" text-anchor="middle" font-weight="bold">C1-C2: Zooplancton / Ihtiocenoză</text>
+                        <text x="150" y="155" fill="#fff" font-size="8" text-anchor="middle" font-weight="bold">PRODUCĂTORI: Fitoplancton / Salix alba</text>
+                    </svg>`;
+                } else if (data.chartType === "bar") {
+                    svgContent = `
+                    <svg viewBox="0 0 300 180" width="100%" height="180">
+                        <line x1="40" y1="20" x2="40" y2="150" stroke="#64748b" stroke-width="2"/>
+                        <line x1="40" y1="150" x2="280" y2="150" stroke="#64748b" stroke-width="2"/>
+                        <rect x="65" y="50" width="45" height="100" fill="rgba(239, 68, 68, 0.2)" style="stroke: var(--neon-red);" stroke-width="2"/>
+                        <text x="87" y="42" style="fill: var(--neon-red);" font-size="10" font-weight="bold" text-anchor="middle">65%</text>
+                        <rect x="140" y="75" width="45" height="75" fill="rgba(245, 158, 11, 0.2)" style="stroke: var(--neon-amber);" stroke-width="2"/>
+                        <text x="162" y="67" style="fill: var(--neon-amber);" font-size="10" font-weight="bold" text-anchor="middle">50%</text>
+                        <rect x="215" y="110" width="45" height="40" fill="rgba(16, 185, 129, 0.2)" style="stroke: var(--neon-green);" stroke-width="2"/>
+                        <text x="237" y="102" style="fill: var(--neon-green);" font-size="10" font-weight="bold" text-anchor="middle">25%</text>
+                        <text x="87" y="165" fill="#94a3b8" font-size="7.5" text-anchor="middle">Stres Hidric</text>
+                        <text x="162" y="165" fill="#94a3b8" font-size="7.5" text-anchor="middle">Defoliere</text>
+                        <text x="237" y="165" fill="#94a3b8" font-size="7.5" text-anchor="middle">Floră Spontană</text>
+                    </svg>`;
+                } else if (data.chartType.startsWith("line_")) {
+                    let color = "var(--neon-red)";
+                    let pathStr = "";
+                    let labels = ["2022", "2023", "2024", "2025", "2026"];
+                    
+                    if (data.chartType === "line_plastic") {
+                        pathStr = "M 50,140 L 100,120 L 150,90 L 200,60 L 250,30";
+                    } else if (data.chartType === "line_nitrates") {
+                        pathStr = "M 50,130 L 100,125 L 150,75 L 200,50 L 250,25";
+                    } else if (data.chartType === "line_hypoxia") {
+                        pathStr = "M 50,30 L 100,45 L 150,95 L 200,125 L 250,145";
+                    } else if (data.chartType === "line_ambrosia") {
+                        pathStr = "M 50,145 L 100,135 L 150,90 L 200,55 L 250,20";
+                    } else if (data.chartType === "line_recovery") {
+                        color = "var(--neon-blue)";
+                        pathStr = "M 50,140 L 100,130 L 150,100 L 200,60 L 250,45";
+                        labels = ["An 1", "An 2", "An 3", "An 4", "An 5"];
+                    }
+
+                    svgContent = `
+                    <svg viewBox="0 0 300 180" width="100%" height="180">
+                        <line x1="40" y1="20" x2="40" y2="150" stroke="#64748b" stroke-width="1"/>
+                        <line x1="40" y1="150" x2="280" y2="150" stroke="#64748b" stroke-width="1"/>
+                        <path d="${pathStr}" fill="none" style="stroke: ${color};" stroke-width="3" stroke-linecap="round"/>
+                        <text x="50" y="165" fill="#64748b" font-size="8" text-anchor="middle">${labels[0]}</text>
+                        <text x="100" y="165" fill="#64748b" font-size="8" text-anchor="middle">${labels[1]}</text>
+                        <text x="150" y="165" fill="#64748b" font-size="8" text-anchor="middle">${labels[2]}</text>
+                        <text x="200" y="165" fill="#64748b" font-size="8" text-anchor="middle">${labels[3]}</text>
+                        <text x="250" y="165" fill="#64748b" font-size="8" text-anchor="middle">${labels[4]}</text>
+                    </svg>`;
+                } else if (data.chartType === "pie_efficiency") {
+                    svgContent = `
+                    <svg viewBox="0 0 300 180" width="100%" height="180">
+                        <circle cx="150" cy="90" r="60" fill="rgba(16, 185, 129, 0.05)" style="stroke: var(--neon-green);" stroke-width="2"/>
+                        <path d="M 150,30 A 60,60 0 1,1 93,110 L 150,90 Z" fill="rgba(16, 185, 129, 0.35)" style="stroke: var(--neon-green);" stroke-width="1.5"/>
+                        <path d="M 93,110 A 60,60 0 0,1 150,30 L 150,90 Z" fill="rgba(14, 165, 233, 0.25)" style="stroke: var(--neon-blue);" stroke-width="1.5"/>
+                        <text x="185" y="85" fill="#fff" font-size="10" font-weight="bold">65% Biologic</text>
+                        <text x="85" y="125" fill="#fff" font-size="10" font-weight="bold">35% Digital</text>
+                    </svg>`;
+                } else if (data.chartType === "conclusion") {
+                    svgContent = `
+                    <svg viewBox="0 0 300 180" width="100%" height="180">
+                        <rect x="20" y="30" width="260" height="110" rx="6" fill="rgba(16, 185, 129, 0.05)" style="stroke: var(--neon-green);" stroke-dasharray="4" stroke-width="1.5"/>
+                        <text x="150" y="65" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">HOMEOSTAZIE CONSOLIDATĂ</text>
+                        <text x="150" y="85" fill="var(--text-muted)" font-size="8.5" text-anchor="middle">Știință Biologică ⊕ Tehnologie Digitală</text>
+                        <text x="150" y="110" style="fill: var(--neon-blue);" font-size="10" font-weight="bold" text-anchor="middle">Ungheni • Proiect Finalizat</text>
+                    </svg>`;
+                }
+
+                renderArea.innerHTML = svgContent;
+            }, 600);
+
+            const navContainer = document.getElementById('nav-container');
+            let buttonsHTML = '';
+
+            if (page < 10) {
+                buttonsHTML += `<a href="?page=${page + 1}" class="nav-button next">Următorul cod QR →</a>`;
+            }
+            if (page > 1) {
+                buttonsHTML += `<a href="?page=${page - 1}" class="nav-button">← Codul QR anterior</a>`;
+            }
+
+            navContainer.innerHTML = buttonsHTML;
+
+        } else {
+            document.getElementById('module-title').innerText = "FATAL_ERROR: INDEX_INVALID";
+            document.getElementById('module-text').innerText = "Parametrul URL solicitat nu corespunde niciunui cod QR valid.";
+        }
+
+        // MANAGEMENT LOGIC UNIFICAT PENTRU MODAL / LIGHTBOX PREMIUM
+        const lightbox = document.getElementById('ecoLightbox');
+        const lightboxImg = document.getElementById('lightboxImage');
+        const lightboxSvgContainer = document.getElementById('lightboxSvgContainer');
+
+        // Deschidere imagine clasică (cu stilizare minimală, non-sesizabilă)
+        function openImageLightbox(src) {
+            lightboxSvgContainer.style.display = 'none';
+            lightboxImg.src = src;
+            lightboxImg.style.display = 'block';
+            lightbox.classList.add('active');
+        }
+
+        // Deschidere diagramă vectorială (clonare dinamică SVG pentru rezoluție nativă maximă)
+        function openDiagramLightbox() {
+            lightboxImg.style.display = 'none';
+            lightboxImg.src = '';
+            
+            // Preluăm codul SVG curent din zonă de afișare și îl injectăm în modal
+            const originalSvg = document.querySelector('#svg-render-area svg');
+            if (originalSvg) {
+                lightboxSvgContainer.innerHTML = originalSvg.outerHTML;
+                lightboxSvgContainer.style.display = 'block';
+                lightbox.classList.add('active');
+            }
+        }
+
+        // Închidere modal cu resetarea conținutului la click pe fundal
+        lightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            setTimeout(() => { 
+                lightboxImg.src = ''; 
+                lightboxSvgContainer.innerHTML = '';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
